@@ -1,68 +1,65 @@
-<h1>PasteBin-Bot</h1>
+# PasteBin-Bot
 
-<b> Elegant Open Source Pastebin Telegram Bot </b>
+A Telegram bot that uploads text or small text files to [Pastebin](https://pastebin.com) and replies with the link.
 
-<h2>Deploy</h2>
+## Usage
+Send the bot a message or a readable text file, then **reply to it** with:
 
-- Get your [Environment Variables](#Variables) 
+| Command | Result |
+|---|---|
+| `/paste` | Paste with Pastebin's default title and no highlighting |
+| `/paste name` | Custom paste name |
+| `/paste name format` | Custom name and syntax highlighting (for example `/paste script python`) |
+| `/paste None format` | Highlighting only, no custom name |
 
-- Deploy to Heroku , Click the Icon below to deploy<br><br>
-<a href="https://dashboard.heroku.com/new?template=https%3A%2F%2Fgithub.com%2Fbuddhhu%2FPasteBin-Bot"><img src="https://telegra.ph/file/84f1b9276359c25453a28.jpg" height=40 width=120 alt="Deploy" /></a>
+Highlight formats: <https://telegra.ph/Highlights-08-04>. Files must be UTF-8 text up to 500 KB.
 
-- Local Deployment<br><br>
-Execute the following commands<br>
-```
-git clone https://github.com/buddhhu/PasteBin-Bot
+## Setup
+Python 3.10+ (tested on 3.14).
+
+```sh
+git clone https://github.com/amitkr-codes/PasteBin-Bot.git
 cd PasteBin-Bot
+python -m venv venv
+venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
-nano sample.env
+copy .env.example .env         # macOS/Linux: cp .env.example .env
 ```
 
-Fill your [Variables](#Variables) in this and save it as `.env`.<br>
-Now execute `python paste-it.py`
+Fill in `.env` with **your own** values (never commit it, never reuse another app's credentials):
 
+| Variable | Required | Where to get it |
+|---|---|---|
+| `API_ID` | yes | <https://my.telegram.org> (a number) |
+| `API_HASH` | yes | <https://my.telegram.org> |
+| `BOT_TOKEN` | yes | [@BotFather](https://t.me/botfather) |
+| `PASTEBIN_API_KEY` | yes | <https://pastebin.com/doc_api#1> |
+| `PASTE_EXPIRY` | no (default `1D`) | `N` never, `10M`, `1H`, `1D`, `1M` |
+| `PRIVATE_PASTE` | no (default `NO`) | `NO` public; `YES` unlisted (anyone with the link can open it) |
 
-<h2>Features</h2>
+The bot refuses to start, with a clear message, if a required variable is missing.
 
-- Supports readable files too
-- For custom paste name - `/paste name`
-- For custom highlights - `/paste None format`
-- For custom name and highlights - `/paste name format`
-- Highlight formats can be found [here](https://telegra.ph/Highlights-08-04)
----
+> **Private pastes:** Pastebin only allows truly private pastes for logged-in users, which this bot does not use. `PRIVATE_PASTE=YES` therefore creates *unlisted* pastes.
 
-<h2>Variables</h2>
+Run it:
+```sh
+python paste-it.py
+```
 
-- `API_ID` - Get Your API_ID from [here](https://my.telegram.org/)
+## Tests
+```sh
+pip install -r requirements-dev.txt
+pytest
+```
+Tests run offline with fake Telegram and Pastebin objects; they need no credentials. The bot has not been run against the real Telegram or Pastebin services in this repair; do a manual check with a dedicated test bot before relying on it.
 
-- `API_HASH` - Get Your API_HASH from [here](https://my.telegram.org/) 
+## Deployment
+`Procfile` defines a `worker` process (`python paste-it.py`), so it runs on any host that can start a long-running Python process. `app.json` is kept for Heroku's deploy button, but Heroku no longer has a free tier. You must set all required variables as config vars.
 
-- `BOT_TOKEN` - Get it from [@botfather](https://t.me/botfather)
+## License and credits
+Licensed under AGPL-3.0, see `LICENSE`.
 
-- `PASTEBIN_API_KEY` - Sign Up/Sign In and get Your PASTEBIN_API_KEY from [here](https://pastebin.com/doc_api#1)
-
-- `PASTE_EXPIRY` - Set the key to amount of time you want the Paste to be deleted in  i.e  10M (N, 10M, 1H, 10, 1M)<br> N - `Never`<br>  10M - `10 minutes`<br>  1H - `1 hour`<br>  1D - `1 day`<br>  1M - `1 month`
- 
-- `PRIVATE_PASTE` - Set the Value (NO, YES)
-
-
-<h2>Mandatory Environment Variables</h2>
-
-- `API_ID`
-- `API_HASH`
-- `BOT_TOKEN`
-- `PASTEBIN_API_KEY`
-
-<h2>Extra Environment Variables</h2>
-
-- `PASTE_EXPIRY`
-- `PRIVATE_PASTE`
-
-<h2>Credits</h2>
-
-- [@buddhhu](https://github.com/buddhhu)
+- [@amitkr-codes](https://github.com/amitkr-codes) (this repository's author; the GitHub username was previously `buddhhu`, which no longer resolves)
 - [@Neon7580](https://github.com/Neon7580)
 
-
-If this has been helpful and you appreciate our work , support  us by giving us a Star 🌟 
-
+If you find it useful, a star is appreciated.
