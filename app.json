@@ -7,34 +7,33 @@
         "PasteBin",
         "Python"
     ],
-    "repository": "https://github.com/buddhhu/PasteBin-Bot",
-    "website": "t.me/BotsRealm",
-    "success_url": "t.me/BotsRealm",
+    "repository": "https://github.com/amitkr-codes/PasteBin-Bot",
+    "website": "https://github.com/amitkr-codes/PasteBin-Bot",
     "env": {
         "API_ID": {
-            "description": "Your api id, from my.telegram.org",
-            "value": "6"
+            "description": "Your own api id, from https://my.telegram.org",
+            "required": true
         },
         "API_HASH": {
-            "description": "Your api hash, from my.telegram.org",
-            "value": "eb06d4abfb49dc3eeb1aeb98ae0f581e"
+            "description": "Your own api hash, from https://my.telegram.org",
+            "required": true
         },
         "BOT_TOKEN": {
-            "description": "Your bot token, from @botfather",
-            "value": ""
+            "description": "Your bot token, from @BotFather",
+            "required": true
         },
         "PASTEBIN_API_KEY": {
-            "description": "Your PasteBin api key, from https://pastebin.com/doc_api#1",
-            "value": ""
+            "description": "Your Pastebin developer api key, from https://pastebin.com/doc_api#1",
+            "required": true
         },
         "PASTE_EXPIRY": {
-            "description": "Expire pastes after specific time, can be from [N, 10M, 1H, 1D, 1M]",
-            "value": "",
+            "description": "Expire pastes after a set time: N (never), 10M, 1H, 1D or 1M. Default 1D.",
+            "value": "1D",
             "required": false
         },
         "PRIVATE_PASTE": {
-            "description": "If NO, pastes will be public.",
-            "value": "",
+            "description": "YES makes pastes unlisted (not shown in public lists, but anyone with the link can open them). NO makes them public. Default NO.",
+            "value": "NO",
             "required": false
         }
     },
