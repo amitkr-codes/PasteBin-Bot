@@ -267,3 +267,13 @@ def test_env_example_has_no_values_for_required_settings():
     values = dict(l.split("=", 1) for l in lines)
     for name in ("API_ID", "API_HASH", "BOT_TOKEN", "PASTEBIN_API_KEY"):
         assert values[name] == ""
+
+
+def test_docs_say_unlisted_not_private_and_no_user_key_is_used():
+    for name in ("README.md", ".env.example", "app.json"):
+        text = (ROOT / name).read_text(encoding="utf-8").lower()
+        assert "unlisted" in text, name
+        assert "cannot create private pastes" in text, name
+    code = "".join((ROOT / f).read_text(encoding="utf-8") for f in ("pastebin.py", "config.py", "paste-it.py"))
+    assert "api_user_key" not in code and "api_user_name" not in code
+    assert '"api_paste_private": "1" if unlisted else "0"' in code  # never 2 (private)

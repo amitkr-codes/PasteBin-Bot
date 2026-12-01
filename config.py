@@ -37,9 +37,10 @@ def load_config():
     if not api_id.isdigit():
         raise ConfigError("API_ID must be a number (get it from https://my.telegram.org).")
 
+    # The variable keeps its historical name. YES creates UNLISTED pastes, not private ones.
     private = (_get("PRIVATE_PASTE") or "NO").upper()
     if private not in ("YES", "NO"):
-        raise ConfigError("PRIVATE_PASTE must be YES or NO.")
+        raise ConfigError("PRIVATE_PASTE must be YES or NO (YES makes pastes unlisted, not private).")
 
     expiry = (_get("PASTE_EXPIRY") or DEFAULT_EXPIRY).upper()
     if expiry not in VALID_EXPIRY:

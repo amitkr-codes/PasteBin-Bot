@@ -12,8 +12,8 @@ class PastebinError(Exception):
 def create_paste(api_key, code, name=None, fmt=None, unlisted=False, expiry="1D"):
     """Create a paste and return its URL.
 
-    `unlisted` maps to Pastebin's "unlisted" visibility. Truly private pastes need a logged-in
-    Pastebin user key, which this bot does not use.
+    `unlisted` maps to Pastebin's "unlisted" visibility (hidden from lists, open to anyone with the
+    link). Private pastes need a logged-in Pastebin user key; this bot does not use one by design.
     """
     data = {
         "api_dev_key": api_key,

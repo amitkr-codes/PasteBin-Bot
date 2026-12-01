@@ -35,11 +35,11 @@ Fill in `.env` with **your own** values (never commit it, never reuse another ap
 | `BOT_TOKEN` | yes | [@BotFather](https://t.me/botfather) |
 | `PASTEBIN_API_KEY` | yes | <https://pastebin.com/doc_api#1> |
 | `PASTE_EXPIRY` | no (default `1D`) | `N` never, `10M`, `1H`, `1D`, `1M` |
-| `PRIVATE_PASTE` | no (default `NO`) | `NO` public; `YES` unlisted (anyone with the link can open it) |
+| `PRIVATE_PASTE` | no (default `NO`) | `NO` public; `YES` **unlisted, not private** (anyone with the link can open it) |
 
 The bot refuses to start, with a clear message, if a required variable is missing.
 
-> **Private pastes:** Pastebin only allows truly private pastes for logged-in users, which this bot does not use. `PRIVATE_PASTE=YES` therefore creates *unlisted* pastes.
+> **`PRIVATE_PASTE=YES` means unlisted, not private.** An unlisted paste is hidden from Pastebin's public lists and search, but anyone who has the link can read it. This bot cannot create private pastes: Pastebin only allows those for logged-in users, and the bot deliberately does not ask for a Pastebin user key or password. The variable keeps its old name so existing configurations keep working. Do not paste secrets or sensitive data with this bot.
 
 Run it:
 ```sh

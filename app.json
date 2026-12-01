@@ -32,7 +32,7 @@
             "required": false
         },
         "PRIVATE_PASTE": {
-            "description": "YES makes pastes unlisted (not shown in public lists, but anyone with the link can open them). NO makes them public. Default NO.",
+            "description": "YES makes pastes UNLISTED, not private: they are not shown in public lists, but anyone with the link can open them. This bot cannot create private pastes. NO makes them public. Default NO.",
             "value": "NO",
             "required": false
         }
