@@ -1,4 +1,3 @@
-Telethon
-python-decouple
-https://github.com/Morrolan/PastebinAPI/archive/master.zip
-requests
+Telethon==1.46.0
+python-decouple==3.8
+requests==2.34.2
